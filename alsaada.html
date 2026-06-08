@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>السعادة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+:root {
+  --bg: #F5F5F0;
+  --surface: #FFFFFF;
+  --border: #E8E8E3;
+  --text: #1A1A1A;
+  --text-2: #6B6B6B;
+  --text-3: #9B9B9B;
+  --accent: #1A1A1A;
+  --green: #1D9E75;
+  --green-bg: #E8F7F2;
+  --red: #E24B4A;
+  --red-bg: #FCEBEB;
+  --yellow: #D97706;
+  --yellow-bg: #FEF3C7;
+  --blue: #2563EB;
+  --blue-bg: #EFF6FF;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Cairo', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+/* Layout */
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-icon { width: 32px; height: 32px; background: var(--text); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-size: 16px; }
+.brand-name { font-size: 16px; font-weight: 700; letter-spacing: -0.3px; }
+.topbar-right { display: flex; align-items: center; gap: 12px; }
+.conn-indicator { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-3); }
+.conn-dot { width: 7px; height: 7px; border-radius: 50%; background: #ccc; transition: background 0.3s; }
+.conn-dot.online { background: var(--green); }
+.conn-dot.offline { background: var(--red); }
+.date-chip { font-size: 12px; color: var(--text-2); background: var(--bg); padding: 4px 10px; border-radius: 20px; }
+
+.nav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  padding: 0 1.5rem;
+  gap: 4px;
+}
+.nav-btn {
+  height: 44px;
+  padding: 0 14px;
+  border: none;
+  background: transparent;
+  border-bottom: 2px solid transparent;
+  font-family: 'Cairo', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-3);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s;
+  margin-bottom: -1px;
+}
+.nav-btn.active { color: var(--text); border-bottom-color: var(--text); }
+.nav-btn:hover:not(.active) { color: var(--text-2); }
+
+.content { padding: 1.5rem; max-width: 900px; margin: 0 auto; }
+
+/* Stats */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 1.5rem; }
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+.stat-label { font-size: 12px; color: var(--text-2); margin-bottom: 8px; font-weight: 500; }
+.stat-num { font-size: 28px; font-weight: 700; letter-spacing: -1px; color: var(--text); }
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+.card-head {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.card-title { font-size: 14px; font-weight: 600; }
+.card-sub { font-size: 12px; color: var(--text-3); }
+.card-body { padding: 1.25rem; }
+
+/* Inputs */
+.big-input {
+  width: 100%;
+  height: 52px;
+  font-size: 17px;
+  font-family: 'Cairo', sans-serif;
+  padding: 0 16px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  text-align: right;
+  transition: border-color 0.15s;
+  direction: ltr;
+  text-align: left;
+}
+.big-input:focus { outline: none; border-color: var(--text); background: white; }
+.big-input::placeholder { color: var(--text-3); direction: rtl; text-align: right; }
+
+.input-label { font-size: 13px; font-weight: 600; color: var(--text-2); margin-bottom: 6px; display: block; }
+
+/* Buttons */
+.btn-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.btn {
+  height: 42px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  font-family: 'Cairo', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.btn-primary { background: var(--text); color: white; border: none; flex: 1; justify-content: center; }
+.btn-primary:hover { opacity: 0.85; }
+.btn-secondary { background: var(--bg); color: var(--text); border: 1.5px solid var(--border); }
+.btn-secondary:hover { background: var(--border); }
+.btn-green { background: var(--green-bg); color: var(--green); border: 1.5px solid #9FE1CB; }
+.btn-green:hover { background: #9FE1CB; }
+.btn-red { background: var(--red-bg); color: var(--red); border: 1.5px solid #F5BCBC; }
+.btn-red:hover { background: #F5BCBC; }
+.btn-sm { height: 34px; padding: 0 12px; font-size: 13px; }
+.btn-icon { width: 42px; height: 42px; padding: 0; justify-content: center; flex-shrink: 0; }
+
+/* Camera */
+.cam-wrap {
+  display: none;
+  margin-top: 12px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #000;
+  position: relative;
+}
+.cam-wrap video { width: 100%; max-height: 220px; object-fit: cover; display: block; }
+.cam-scanline {
+  position: absolute;
+  top: 50%;
+  left: 8%;
+  width: 84%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #fff, transparent);
+  transform: translateY(-50%);
+  animation: scan 2s ease-in-out infinite;
+}
+@keyframes scan { 0%,100% { opacity: 0.3; } 50% { opacity: 1; } }
+.cam-bottom { background: rgba(0,0,0,0.8); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; }
+.cam-hint { font-size: 12px; color: rgba(255,255,255,0.6); }
+.btn-capture { height: 36px; padding: 0 16px; border: none; background: white; color: #000; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Cairo', sans-serif; }
+
+/* Toast */
+.toast {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  display: none;
+  animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+.toast.ok { background: var(--green-bg); color: var(--green); }
+.toast.err { background: var(--red-bg); color: var(--red); }
+
+/* Device list */
+.dev-list { display: flex; flex-direction: column; }
+.dev-row {
+  display: flex;
+  align-items: center;
+  padding: 14px 1.25rem;
+  border-bottom: 1px solid var(--border);
+  gap: 14px;
+  transition: background 0.1s;
+}
+.dev-row:last-child { border-bottom: none; }
+.dev-row:hover { background: var(--bg); }
+.dev-thumb {
+  width: 44px; height: 44px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 20px;
+  color: var(--text-3);
+  overflow: hidden;
+}
+.dev-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.dev-info { flex: 1; min-width: 0; }
+.dev-name { font-size: 14px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dev-serial { font-size: 12px; color: var(--text-3); margin-top: 2px; font-family: monospace; letter-spacing: 0.5px; }
+.dev-meta { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+.badge-loc { background: var(--blue-bg); color: var(--blue); }
+.badge-date { font-size: 11px; color: var(--text-3); }
+.dev-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.btn-action {
+  width: 34px; height: 34px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--text-2);
+  transition: all 0.15s;
+}
+.btn-action:hover { background: var(--bg); }
+.btn-action.wa:hover { background: var(--green-bg); border-color: #9FE1CB; color: var(--green); }
+.btn-action.sell:hover { background: var(--red-bg); border-color: #F5BCBC; color: var(--red); }
+
+/* Empty state */
+.empty { text-align: center; padding: 3rem 1rem; color: var(--text-3); }
+.empty i { font-size: 36px; display: block; margin-bottom: 10px; opacity: 0.4; }
+.empty p { font-size: 14px; }
+
+/* Loading */
+.loading { text-align: center; padding: 2rem; color: var(--text-3); font-size: 13px; }
+
+/* Modal */
+.modal-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  backdrop-filter: blur(2px);
+}
+.modal-overlay.show { display: flex; }
+.modal {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  animation: slideUp 0.2s ease;
+}
+@keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.modal h3 { font-size: 16px; font-weight: 700; margin-bottom: 1.25rem; }
+.form-group { margin-bottom: 12px; }
+.form-group label { font-size: 13px; font-weight: 600; color: var(--text-2); display: block; margin-bottom: 5px; }
+.form-input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: 'Cairo', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+  text-align: right;
+}
+.form-input:focus { outline: none; border-color: var(--text); background: white; }
+select.form-input { cursor: pointer; }
+
+/* Match tab */
+.scanned-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.pill {
+  display: flex; align-items: center; gap: 6px;
+  padding: 5px 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: monospace;
+}
+.pill-del { background: none; border: none; cursor: pointer; color: var(--text-3); font-size: 14px; line-height: 1; padding: 0; }
+.pill-del:hover { color: var(--red); }
+
+/* Report */
+.rep-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1rem; }
+.rep-card { border-radius: var(--radius-sm); padding: 1rem; text-align: center; }
+.rep-num { font-size: 24px; font-weight: 700; }
+.rep-lbl { font-size: 12px; font-weight: 500; margin-top: 2px; }
+.rep-ok { background: var(--green-bg); } .rep-ok .rep-num,.rep-ok .rep-lbl { color: var(--green); }
+.rep-warn { background: var(--yellow-bg); } .rep-warn .rep-num,.rep-warn .rep-lbl { color: var(--yellow); }
+.rep-bad { background: var(--red-bg); } .rep-bad .rep-num,.rep-bad .rep-lbl { color: var(--red); }
+
+.rep-section-title { font-size: 12px; font-weight: 700; padding: 8px 14px; }
+.rep-section-ok { background: var(--green-bg); color: var(--green); }
+.rep-section-warn { background: var(--yellow-bg); color: var(--yellow); }
+.rep-section-bad { background: var(--red-bg); color: var(--red); }
+.rep-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 13px; font-family: monospace; }
+.rep-item:last-child { border-bottom: none; }
+
+/* Page */
+.page { display: none; }
+.page.active { display: block; }
+
+/* Responsive */
+@media (max-width: 600px) {
+  .content { padding: 1rem; }
+  .stats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stat { padding: 1rem; }
+  .stat-num { font-size: 22px; }
+  .topbar { padding: 0 1rem; }
+  .nav { padding: 0 1rem; }
+  .dev-name { font-size: 13px; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-icon"><i class="ti ti-heart"></i></div>
+    <span class="brand-name">السعادة</span>
+  </div>
+  <div class="topbar-right">
+    <div class="conn-indicator">
+      <div class="conn-dot" id="conn-dot"></div>
+      <span id="conn-text">جاري الاتصال...</span>
+    </div>
+    <div class="date-chip" id="today-date"></div>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn active" onclick="go('home')">
+    <i class="ti ti-layout-dashboard"></i> الرئيسية
+  </button>
+  <button class="nav-btn" onclick="go('match')">
+    <i class="ti ti-list-check"></i> مطابقة
+  </button>
+</div>
+
+<div class="content">
+
+  <!-- HOME PAGE -->
+  <div id="page-home" class="page active">
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-label">إجمالي الأجهزة</div>
+        <div class="stat-num" id="s-total">—</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">المحل فوق</div>
+        <div class="stat-num" id="s-up">—</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">المحل تحت</div>
+        <div class="stat-num" id="s-down">—</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">إضافة جهاز</span>
+      </div>
+      <div class="card-body">
+        <label class="input-label">السيريال نمبر</label>
+        <input class="big-input" id="serial-in" placeholder="اسكان أو اكتب السيريال..." autocomplete="off" />
+
+        <div class="btn-row">
+          <button class="btn btn-secondary btn-icon" id="cam-btn" title="كاميرا">
+            <i class="ti ti-camera"></i>
+          </button>
+          <button class="btn btn-secondary btn-icon" id="img-btn" title="رفع صورة">
+            <i class="ti ti-photo"></i>
+          </button>
+          <input type="file" id="img-in" accept="image/*" style="display:none">
+          <button class="btn btn-primary" onclick="addDevice()">
+            <i class="ti ti-plus"></i> إضافة جهاز
+          </button>
+        </div>
+
+        <div class="cam-wrap" id="cam-wrap">
+          <video id="cam-video" autoplay playsinline></video>
+          <div class="cam-scanline"></div>
+          <div class="cam-bottom">
+            <span class="cam-hint">وجّه على السيريال أو الباركود</span>
+            <button class="btn-capture" onclick="captureOCR()">التقاط وقراءة</button>
+          </div>
+        </div>
+        <canvas id="cam-canvas" style="display:none"></canvas>
+
+        <div class="toast" id="toast-add"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">الأجهزة المتوفرة</span>
+        <span class="card-sub" id="dev-count"></span>
+      </div>
+      <div class="dev-list" id="dev-list">
+        <div class="loading"><i class="ti ti-loader" style="font-size:24px;display:block;margin-bottom:8px;opacity:0.4"></i>جاري التحميل...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MATCH PAGE -->
+  <div id="page-match" class="page">
+    <div class="card">
+      <div class="card-head">
+        <span class="card-title">جرد فيزيائي — سكان الأجهزة الموجودة فعلاً</span>
+      </div>
+      <div class="card-body">
+        <label class="input-label">السيريال نمبر</label>
+        <input class="big-input" id="match-in" placeholder="اسكان أو اكتب السيريال..." autocomplete="off" />
+
+        <div class="btn-row">
+          <button class="btn btn-secondary btn-icon" id="cam-btn2" title="كاميرا">
+            <i class="ti ti-camera"></i>
+          </button>
+          <button class="btn btn-secondary btn-icon" id="img-btn2" title="رفع صورة">
+            <i class="ti ti-photo"></i>
+          </button>
+          <input type="file" id="img-in2" accept="image/*" style="display:none">
+          <button class="btn btn-primary" onclick="addScan()">
+            <i class="ti ti-plus"></i> إضافة
+          </button>
+        </div>
+
+        <div class="cam-wrap" id="cam-wrap2">
+          <video id="cam-video2" autoplay playsinline></video>
+          <div class="cam-scanline"></div>
+          <div class="cam-bottom">
+            <span class="cam-hint">وجّه على السيريال</span>
+            <button class="btn-capture" onclick="captureOCR2()">التقاط وقراءة</button>
+          </div>
+        </div>
+        <canvas id="cam-canvas2" style="display:none"></canvas>
+
+        <div class="toast" id="toast-match"></div>
+        <div class="scanned-pills" id="scanned-pills"></div>
+      </div>
+    </div>
+
+    <div class="btn-row" style="margin-bottom:1rem">
+      <button class="btn btn-primary" style="flex:1" onclick="showReport()">
+        <i class="ti ti-report-analytics"></i> عرض تقرير المطابقة
+      </button>
+      <button class="btn btn-secondary" onclick="clearScans()">
+        <i class="ti ti-trash"></i> مسح الكل
+      </button>
+    </div>
+
+    <div id="rep-section" style="display:none">
+      <div class="rep-grid">
+        <div class="rep-card rep-ok">
+          <div class="rep-num" id="r-ok">0</div>
+          <div class="rep-lbl">تمام ✓</div>
+        </div>
+        <div class="rep-card rep-warn">
+          <div class="rep-num" id="r-extra">0</div>
+          <div class="rep-lbl">مش في السجل</div>
+        </div>
+        <div class="rep-card rep-bad">
+          <div class="rep-num" id="r-missing">0</div>
+          <div class="rep-lbl">مش موجود فعلاً</div>
+        </div>
+      </div>
+      <div class="card">
+        <div id="rep-body"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- SELL MODAL -->
+<div class="modal-overlay" id="sell-modal">
+  <div class="modal">
+    <h3>تسجيل بيع جهاز</h3>
+    <div class="form-group">
+      <label>اسم المشتري</label>
+      <input class="form-input" id="sell-buyer" placeholder="اسم العميل..." />
+    </div>
+    <div class="form-group">
+      <label>سعر البيع</label>
+      <input class="form-input" id="sell-price" type="number" placeholder="0" />
+    </div>
+    <div class="form-group">
+      <label>المكان</label>
+      <select class="form-input" id="sell-loc">
+        <option value="فوق">المحل فوق</option>
+        <option value="تحت">المحل تحت</option>
+      </select>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="confirmSell()" style="flex:1">
+        <i class="ti ti-check"></i> تأكيد البيع
+      </button>
+      <button class="btn btn-secondary" onclick="closeModal('sell-modal')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="modal-overlay" id="edit-modal">
+  <div class="modal">
+    <h3>تعديل بيانات الجهاز</h3>
+    <input type="hidden" id="edit-id" />
+    <div class="form-group">
+      <label>اسم الجهاز</label>
+      <input class="form-input" id="edit-name" placeholder="اسم الجهاز..." />
+    </div>
+    <div class="form-group">
+      <label>المكان</label>
+      <select class="form-input" id="edit-loc">
+        <option value="فوق">المحل فوق</option>
+        <option value="تحت">المحل تحت</option>
+      </select>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="confirmEdit()" style="flex:1">
+        <i class="ti ti-check"></i> حفظ
+      </button>
+      <button class="btn btn-secondary" onclick="closeModal('edit-modal')">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/tesseract.js@4/dist/tesseract.min.js"></script>
+<script>
+// ========== CONFIG ==========
+const SB_URL = 'https://rwasmljygcmffqtjjcws.supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJ3YXNtbGp5Z2NtZmZxdGpqY3dzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA4MzU1NTMsImV4cCI6MjA5NjQxMTU1M30.gNnX_BoTb0qiv7GKwh9itD78nStxyve1Bf5a0MRqN_A';
+const H = { 'Content-Type': 'application/json', 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY };
+
+// ========== SUPABASE ==========
+async function sbGet(table, filter = '') {
+  const r = await fetch(`${SB_URL}/rest/v1/${table}?${filter}&order=created_at.desc`, { headers: H });
+  if (!r.ok) throw new Error(await r.text());
+  return r.json();
+}
+async function sbInsert(table, data) {
+  const r = await fetch(`${SB_URL}/rest/v1/${table}`, {
+    method: 'POST',
+    headers: { ...H, 'Prefer': 'return=representation' },
+    body: JSON.stringify(data)
+  });
+  if (!r.ok) throw new Error(await r.text());
+  return r.json();
+}
+async function sbUpdate(table, id, data) {
+  const r = await fetch(`${SB_URL}/rest/v1/${table}?id=eq.${id}`, {
+    method: 'PATCH',
+    headers: { ...H, 'Prefer': 'return=representation' },
+    body: JSON.stringify(data)
+  });
+  if (!r.ok) throw new Error(await r.text());
+  return r.json();
+}
+
+// ========== STATE ==========
+let devs = [];
+let sellTargetId = null;
+const scanned = new Set();
+const streams = {};
+
+// ========== INIT ==========
+document.getElementById('today-date').textContent = new Date().toLocaleDateString('ar-EG', { weekday: 'long', month: 'long', day: 'numeric' });
+
+async function init() {
+  try {
+    await loadDevs();
+    document.getElementById('conn-dot').className = 'conn-dot online';
+    document.getElementById('conn-text').textContent = 'متصل';
+  } catch (e) {
+    document.getElementById('conn-dot').className = 'conn-dot offline';
+    document.getElementById('conn-text').textContent = 'غير متصل';
+    document.getElementById('dev-list').innerHTML = '<div class="empty"><i class="ti ti-wifi-off"></i><p>تعذر الاتصال بالسيرفر</p></div>';
+  }
+}
+
+async function loadDevs() {
+  const data = await sbGet('devices', 'status=eq.موجود');
+  devs = Array.isArray(data) ? data : [];
+  renderStats();
+  renderDevs();
+}
+
+// ========== RENDER ==========
+function renderStats() {
+  document.getElementById('s-total').textContent = devs.length;
+  document.getElementById('s-up').textContent = devs.filter(d => d.location === 'فوق').length;
+  document.getElementById('s-down').textContent = devs.filter(d => d.location === 'تحت').length;
+  document.getElementById('dev-count').textContent = devs.length + ' جهاز';
+}
+
+function renderDevs() {
+  const el = document.getElementById('dev-list');
+  if (!devs.length) {
+    el.innerHTML = '<div class="empty"><i class="ti ti-device-mobile-off"></i><p>لا توجد أجهزة بعد<br>أضف أول جهاز من الأعلى</p></div>';
+    return;
+  }
+  el.innerHTML = devs.map(d => `
+    <div class="dev-row">
+      <div class="dev-thumb"><i class="ti ti-device-mobile"></i></div>
+      <div class="dev-info">
+        <div class="dev-name">${d.name || 'جهاز جديد'}</div>
+        <div class="dev-serial">${d.serial}</div>
+        <div class="dev-meta">
+          <span class="badge badge-loc">${d.location || 'فوق'}</span>
+          <span class="badge-date">${new Date(d.created_at).toLocaleDateString('ar-EG')}</span>
+        </div>
+      </div>
+      <div class="dev-actions">
+        <button class="btn-action wa" onclick="sendWA('${d.serial}','${(d.name||'جهاز').replace(/'/g,"\\'")}','${d.location||'فوق'}')" title="إرسال واتساب">
+          <i class="ti ti-brand-whatsapp"></i>
+        </button>
+        <button class="btn-action" onclick="openEdit('${d.id}','${(d.name||'جهاز جديد').replace(/'/g,"\\'")}','${d.location||'فوق'}')" title="تعديل">
+          <i class="ti ti-edit"></i>
+        </button>
+        <button class="btn-action sell" onclick="openSell('${d.id}')" title="تسجيل بيع">
+          <i class="ti ti-tag"></i>
+        </button>
+      </div>
+    </div>`).join('');
+}
+
+// ========== ADD DEVICE ==========
+async function addDevice() {
+  const s = document.getElementById('serial-in').value.trim().toUpperCase();
+  if (!s) { toast('toast-add', 'اكتب السيريال الأول', 'err'); return; }
+  if (devs.find(d => d.serial === s)) { toast('toast-add', 'السيريال موجود مسبقاً', 'err'); return; }
+
+  try {
+    await sbInsert('devices', { serial: s, name: 'جهاز جديد', location: 'فوق', status: 'موجود' });
+    toast('toast-add', '✓ تمت الإضافة: ' + s, 'ok');
+    document.getElementById('serial-in').value = '';
+    loadDevs();
+  } catch (e) {
+    toast('toast-add', 'خطأ: ' + e.message, 'err');
+  }
+}
+
+// ========== SELL ==========
+function openSell(id) { sellTargetId = id; document.getElementById('sell-modal').classList.add('show'); }
+
+async function confirmSell() {
+  if (!sellTargetId) return;
+  const buyer = document.getElementById('sell-buyer').value.trim() || 'عميل';
+  const price = Number(document.getElementById('sell-price').value) || 0;
+  try {
+    await sbUpdate('devices', sellTargetId, { status: 'مباع', sold_at: new Date().toISOString() });
+    await sbInsert('transactions', { device_id: sellTargetId, type: 'خروج', party_name: buyer, price });
+    closeModal('sell-modal');
+    toast('toast-add', '✓ تم تسجيل البيع', 'ok');
+    loadDevs();
+  } catch (e) {
+    toast('toast-add', 'خطأ: ' + e.message, 'err');
+  }
+}
+
+// ========== EDIT ==========
+function openEdit(id, name, loc) {
+  document.getElementById('edit-id').value = id;
+  document.getElementById('edit-name').value = name;
+  document.getElementById('edit-loc').value = loc;
+  document.getElementById('edit-modal').classList.add('show');
+}
+
+async function confirmEdit() {
+  const id = document.getElementById('edit-id').value;
+  const name = document.getElementById('edit-name').value.trim();
+  const loc = document.getElementById('edit-loc').value;
+  try {
+    await sbUpdate('devices', id, { name, location: loc });
+    closeModal('edit-modal');
+    toast('toast-add', '✓ تم الحفظ', 'ok');
+    loadDevs();
+  } catch (e) {
+    toast('toast-add', 'خطأ: ' + e.message, 'err');
+  }
+}
+
+// ========== WHATSAPP ==========
+function sendWA(serial, name, loc) {
+  const msg = `السعادة 🏪\nجهاز: ${name}\nسيريال: ${serial}\nالمكان: ${loc}\nالتاريخ: ${new Date().toLocaleString('ar-EG')}`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+}
+
+// ========== MATCH ==========
+function addScan() {
+  const s = document.getElementById('match-in').value.trim().toUpperCase();
+  if (!s) return;
+  if (scanned.has(s)) { toast('toast-match', 'تم سكانه مسبقاً', 'err'); return; }
+  scanned.add(s);
+  renderPills();
+  toast('toast-match', '✓ تمت إضافة: ' + s, 'ok');
+  document.getElementById('match-in').value = '';
+  document.getElementById('rep-section').style.display = 'none';
+}
+
+function renderPills() {
+  document.getElementById('scanned-pills').innerHTML = [...scanned].map(s =>
+    `<div class="pill">${s}<button class="pill-del" onclick="removeScan('${s}')"><i class="ti ti-x"></i></button></div>`
+  ).join('');
+}
+
+function removeScan(s) { scanned.delete(s); renderPills(); document.getElementById('rep-section').style.display = 'none'; }
+function clearScans() { scanned.clear(); renderPills(); document.getElementById('rep-section').style.display = 'none'; }
+
+function showReport() {
+  if (!scanned.size) { toast('toast-match', 'سكان السيريالات الأول', 'err'); return; }
+  const all = new Set(devs.map(d => d.serial));
+  const ok = [], extra = [], missing = [];
+  scanned.forEach(s => all.has(s) ? ok.push(s) : extra.push(s));
+  all.forEach(s => !scanned.has(s) && missing.push(s));
+
+  document.getElementById('r-ok').textContent = ok.length;
+  document.getElementById('r-extra').textContent = extra.length;
+  document.getElementById('r-missing').textContent = missing.length;
+
+  let html = '';
+  if (!extra.length && !missing.length) {
+    html = '<div class="empty" style="color:var(--green)"><i class="ti ti-circle-check" style="font-size:36px;display:block;margin-bottom:10px;opacity:1"></i><p style="font-weight:700">المخزن مطابق 100% ✓</p></div>';
+  } else {
+    if (ok.length) {
+      html += `<div class="rep-section-title rep-section-ok">✓ تمام (${ok.length})</div>`;
+      ok.forEach(s => { html += `<div class="rep-item"><span>${s}</span><i class="ti ti-check" style="color:var(--green)"></i></div>`; });
+    }
+    if (extra.length) {
+      html += `<div class="rep-section-title rep-section-warn">⚠ مش في السجل (${extra.length})</div>`;
+      extra.forEach(s => { html += `<div class="rep-item"><span>${s}</span><i class="ti ti-alert-triangle" style="color:var(--yellow)"></i></div>`; });
+    }
+    if (missing.length) {
+      html += `<div class="rep-section-title rep-section-bad">✗ مش موجود فعلاً (${missing.length})</div>`;
+      missing.forEach(s => { html += `<div class="rep-item"><span>${s}</span><i class="ti ti-x" style="color:var(--red)"></i></div>`; });
+    }
+  }
+  document.getElementById('rep-body').innerHTML = html;
+  document.getElementById('rep-section').style.display = 'block';
+  document.getElementById('rep-section').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ========== CAMERA ==========
+async function toggleCam(btnId, wrapId, vidId) {
+  const btn = document.getElementById(btnId);
+  const wrap = document.getElementById(wrapId);
+  if (streams[vidId]) {
+    streams[vidId].getTracks().forEach(t => t.stop());
+    delete streams[vidId];
+    wrap.style.display = 'none';
+    btn.innerHTML = '<i class="ti ti-camera"></i>';
+    return;
+  }
+  try {
+    const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 } } });
+    streams[vidId] = s;
+    document.getElementById(vidId).srcObject = s;
+    wrap.style.display = 'block';
+    btn.innerHTML = '<i class="ti ti-camera-off"></i>';
+  } catch (e) {
+    alert('تعذر فتح الكاميرا. تأكد من إذن الكاميرا.');
+  }
+}
+
+async function runOCR(canvasId, inputId, toastId) {
+  const canvas = document.getElementById(canvasId);
+  const btn = event.target;
+  const origText = btn.textContent;
+  btn.textContent = 'جاري القراءة...';
+  btn.disabled = true;
+  try {
+    const res = await Tesseract.recognize(canvas, 'eng', { logger: () => {} });
+    const text = res.data.text.replace(/\s+/g, '').toUpperCase();
+    const matches = text.match(/[A-Z0-9]{5,}/g);
+    if (matches && matches.length) {
+      document.getElementById(inputId).value = matches[0];
+      toast(toastId, '✓ تم قراءة: ' + matches[0], 'ok');
+    } else {
+      toast(toastId, 'لم يتم التعرف، جرب مرة أخرى', 'err');
+    }
+  } catch (e) {
+    toast(toastId, 'خطأ في القراءة', 'err');
+  }
+  btn.textContent = origText;
+  btn.disabled = false;
+}
+
+function captureOCR() {
+  const v = document.getElementById('cam-video');
+  const c = document.getElementById('cam-canvas');
+  c.width = v.videoWidth; c.height = v.videoHeight;
+  c.getContext('2d').drawImage(v, 0, 0);
+  runOCR('cam-canvas', 'serial-in', 'toast-add');
+}
+
+function captureOCR2() {
+  const v = document.getElementById('cam-video2');
+  const c = document.getElementById('cam-canvas2');
+  c.width = v.videoWidth; c.height = v.videoHeight;
+  c.getContext('2d').drawImage(v, 0, 0);
+  runOCR('cam-canvas2', 'match-in', 'toast-match');
+}
+
+// ========== IMAGE OCR ==========
+function setupImgOCR(btnId, inputId, targetId, toastId) {
+  document.getElementById(btnId).addEventListener('click', () => document.getElementById(inputId).click());
+  document.getElementById(inputId).addEventListener('change', async e => {
+    const f = e.target.files[0]; if (!f) return;
+    const img = new Image();
+    img.src = URL.createObjectURL(f);
+    img.onload = async () => {
+      const c = document.createElement('canvas');
+      c.width = img.width; c.height = img.height;
+      c.getContext('2d').drawImage(img, 0, 0);
+      toast(toastId, 'جاري قراءة السيريال...', 'ok');
+      try {
+        const res = await Tesseract.recognize(c, 'eng', { logger: () => {} });
+        const text = res.data.text.replace(/\s+/g, '').toUpperCase();
+        const matches = text.match(/[A-Z0-9]{5,}/g);
+        if (matches && matches.length) {
+          document.getElementById(targetId).value = matches[0];
+          toast(toastId, '✓ تم قراءة: ' + matches[0], 'ok');
+        } else {
+          toast(toastId, 'لم يتم التعرف، اكتب يدوي', 'err');
+        }
+      } catch (e) { toast(toastId, 'خطأ في القراءة', 'err'); }
+      e.target.value = '';
+    };
+  });
+}
+
+// ========== UTILS ==========
+function toast(id, msg, type) {
+  const el = document.getElementById(id);
+  el.textContent = msg;
+  el.className = 'toast ' + type;
+  el.style.display = 'block';
+  setTimeout(() => el.style.display = 'none', 3000);
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+function go(p) {
+  document.querySelectorAll('.nav-btn').forEach((b, i) =>
+    b.classList.toggle('active', (i === 0 && p === 'home') || (i === 1 && p === 'match'))
+  );
+  document.getElementById('page-home').classList.toggle('active', p === 'home');
+  document.getElementById('page-match').classList.toggle('active', p === 'match');
+}
+
+// ========== KEYBOARD ==========
+document.getElementById('serial-in').addEventListener('keydown', e => { if (e.key === 'Enter') addDevice(); });
+document.getElementById('match-in').addEventListener('keydown', e => { if (e.key === 'Enter') addScan(); });
+
+document.getElementById('cam-btn').addEventListener('click', () => toggleCam('cam-btn', 'cam-wrap', 'cam-video'));
+document.getElementById('cam-btn2').addEventListener('click', () => toggleCam('cam-btn2', 'cam-wrap2', 'cam-video2'));
+
+setupImgOCR('img-btn', 'img-in', 'serial-in', 'toast-add');
+setupImgOCR('img-btn2', 'img-in2', 'match-in', 'toast-match');
+
+// Close modals on overlay click
+document.querySelectorAll('.modal-overlay').forEach(el => {
+  el.addEventListener('click', e => { if (e.target === el) el.classList.remove('show'); });
+});
+
+init();
+</script>
+</body>
+</html>
