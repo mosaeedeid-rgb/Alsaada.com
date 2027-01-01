@@ -70,6 +70,11 @@ input[type=range]{padding:0;border:0;min-height:36px;accent-color:var(--g);backg
 .chips .btn{padding-inline:4px}
 .nm{outline:none!important;transition:box-shadow .12s}.nm[data-st=ty]{border-color:#eab308;box-shadow:0 0 0 3px #eab308}.nm[data-st=ok]{border-color:#22a55b;box-shadow:0 0 0 3px #22a55b}.nm[data-st=no]{border-color:#e0352b;box-shadow:0 0 0 3px #e0352b}.nm:focus:not([data-st=ty]):not([data-st=ok]):not([data-st=no]){border-color:#eab308;box-shadow:0 0 0 3px #eab308}
 .nmx{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}.nmx:empty{display:none}.nmx button:not(.ico){min-height:40px;border-radius:99px;border:1.5px solid var(--line);background:var(--panel);padding:4px 14px;font-size:15px}.nmx .bk{border-style:dashed!important;color:var(--mute)}
+.wy{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;background:light-dark(#fdeaea,#3d1715);border:1.5px solid #e0352b;border-radius:12px;padding:8px 12px;font-size:15px}.wy button{flex:none;min-height:46px;padding:4px 18px;border:0;border-radius:10px;background:#c9261d;color:#fff;font-weight:700}.wy.done{background:none;border-color:var(--line);color:var(--mute)}.wy.done b{flex:none;color:var(--gt)}
+.why{grid-column:1/-1;display:grid;gap:4px;justify-items:start}.why>div{width:100%}.why .ad{border:0;background:none;color:var(--pt);min-height:40px;padding:0;font-size:15px;text-decoration:underline}
+.pad{padding:10px 14px}.rl{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:40px;border-bottom:1px solid var(--line)}.rl:last-child{border-bottom:0}.rl>span:last-child{display:flex;align-items:center}.lnk2{border:0;background:none;text-decoration:underline;font-weight:700;min-height:40px;color:var(--pt)}
+.ev{border-inline-start:3px solid var(--g);padding:2px 12px;margin:8px 0}.ev small{display:block;color:var(--mute)}.hb{display:flex;gap:16px}
+#dh{width:100vw;max-width:680px;height:100dvh;max-height:100dvh;border-radius:0;background:var(--bg);margin:0 auto;padding:0 14px 30px}#dh .top{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px}#dh #h_b h2{margin:18px 2px 8px}.row b{flex:none}.row>span{flex:1}#dh .top h2{flex:1;font-size:20px;margin:0}
 #pvw{position:sticky;top:-16px;z-index:3;margin:0 -16px;padding:8px 16px;background:var(--panel);border-bottom:1px solid var(--line)}#k_prev{width:auto!important;max-width:100%;height:42dvh;margin:0 auto;touch-action:none}
 .rg,.sl{font-size:15px;color:var(--mute)}.rg input{display:block;margin-top:4px;touch-action:pan-y}.sl{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:2px 10px;align-items:center}.sl span{grid-column:1/-1}.sl input[inputmode]{text-align:center;padding:6px;min-height:44px}
 </style>
@@ -80,7 +85,7 @@ input[type=range]{padding:0;border:0;min-height:36px;accent-color:var(--g);backg
 <button class="btn p" id="lb">دخول</button><p id="lm" role="status"></p></form>
 
 <div id="app" class="hide">
-<header><div class="w"><h1>بيع</h1><button class="out" id="bs">شكل الفاتورة</button></div></header>
+<header><div class="w"><h1>بيع</h1><span class="hb"><button class="out" id="sj">السجل</button><button class="out" id="bs">شكل الفاتورة</button></span></div></header>
 <div class="trial"><div class="w"><b>نسخة تجريبية:</b> مفيش حاجة بتتسجل في الشيت ولا بتخرج من المخزون.</div></div>
 <main class="w">
 <div class="stack"><button class="btn p scanb" id="go">اقرا الباركود بالكاميرا</button>
@@ -89,9 +94,8 @@ input[type=range]{padding:0;border:0;min-height:36px;accent-color:var(--g);backg
 <div id="msg" role="status"></div>
 <h2>الأجهزة<span><span id="ic"></span><button class="ico add" id="nw" aria-label="إضافة جهاز مش في المخزون"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></span></h2><div class="box" id="il"></div>
 <h2>العميل</h2><div class="stack"><input id="cu" autocomplete="off" placeholder="اسم العميل" aria-label="اسم العميل"><input id="cp" inputmode="tel" dir="ltr" autocomplete="off" placeholder="موبايل العميل (اختياري)" aria-label="موبايل العميل" style="text-align:right"></div>
-<h2>الدفع</h2><div class="chips" id="py"><button class="btn" data-p="كاش">كاش</button><button class="btn" data-p="بنك">بنك</button><button class="btn" data-p="على الحساب">على الحساب</button></div>
 <section id="bsx"><h2>أجهزة ضفتها (تجربة)<span id="bt"></span></h2><div class="box" id="bl"></div></section>
-<section id="hs"><h2>فواتير التجربة<span id="ht"></span></h2><div class="box" id="hl"></div></section>
+<section id="hs"><h2>آخر الفواتير (تجربة)<span id="ht"></span></h2><div class="box" id="hl"></div></section>
 </main>
 <div class="bar"><div class="w"><div><small>الإجمالي</small><b id="tt">0</b></div><button class="btn p" id="mk">اعمل الفاتورة</button></div></div>
 </div>
@@ -100,7 +104,7 @@ input[type=range]{padding:0;border:0;min-height:36px;accent-color:var(--g);backg
 <section id="cam" class="hide" aria-label="كاميرا البيع"><div class="ct"><button class="p" id="ce">خلصت</button><b id="cn"></b></div>
 <div id="vb"><video id="v" playsinline muted autoplay></video><i></i></div><div id="cm" role="status"></div><div id="rs" aria-live="polite"></div></section>
 
-<dialog id="dp"><h2 id="pt"></h2><div id="pv"></div><div class="stack"><button class="btn p" id="ps">ابعت الـPDF للعميل</button><div class="two"><button class="btn" id="pd">نزّل الـPDF</button><button class="btn" id="px">ارجع</button></div><button class="lnk" id="pr">امسح الفاتورة دي</button></div></dialog>
+<dialog id="dp"><h2 id="pt"></h2><p class="hint" style="margin-bottom:6px">طريقة الدفع (ليك إنت بس، مش بتظهر للعميل)</p><div id="p_p"></div><div id="pv" style="margin-top:12px"></div><div class="stack"><button class="btn p" id="ps">ابعت الـPDF للعميل</button><div class="two"><button class="btn" id="pd">نزّل الـPDF</button><button class="btn" id="px">ارجع</button></div><button class="btn" id="p_h">سجل الفاتورة</button><button class="lnk" id="pr">امسح الفاتورة دي</button></div></dialog>
 <dialog id="ds"><h2>شكل الفاتورة</h2><div class="stack"><div id="pvw"><img id="k_prev" alt="معاينة الفاتورة، اسحب الختم بصباعك" draggable="false"></div>
 <label>مقاس الورقة<select id="k_pz"><option value="A4">A4 (21 × 29.7 سم)</option><option value="A5">A5 (14.8 × 21 سم)</option></select></label>
 <h3>اللوجو</h3><div class="im"><img id="m_logo" alt="اللوجو" class="hide"><i id="e_logo"></i><span id="n_logo" class="hint"></span><button class="btn" data-im="logo">اختار</button><button class="ico del" data-dl="logo" aria-label="شيل اللوجو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button></div>
@@ -115,10 +119,12 @@ input[type=range]{padding:0;border:0;min-height:36px;accent-color:var(--g);backg
 <h3>بيانات المحل</h3><label>اسم المحل (سيبه فاضي لو اللوجو كفاية)<input id="s_name"></label><label>الموبايل<input id="s_phone" dir="ltr" style="text-align:right"></label><label>العنوان<input id="s_addr"></label>
 <h3>الألوان والكلام</h3><div class="two"><label>لون الجدول<input type="color" id="k_c1"></label><label>لون الإجمالي<input type="color" id="k_c2"></label></div>
 <label>عنوان الفاتورة<input id="k_tt"></label><label>كلام آخر الفاتورة (ضمان، استبدال…)<textarea id="k_ft" rows="3"></textarea></label>
-<label class="ck"><input type="checkbox" id="k_ar">لو كتبت اسم والكيبورد إنجليزي، حوّله عربي</label><label class="ck"><input type="checkbox" id="k_im">اظهر الإيمي</label><label class="ck"><input type="checkbox" id="k_py">اظهر طريقة الدفع</label>
+<label class="ck"><input type="checkbox" id="k_ar">لو كتبت اسم والكيبورد إنجليزي، حوّله عربي</label><label class="ck"><input type="checkbox" id="k_im">اظهر الإيمي</label>
 <p class="hint">كل ده بيتحفظ على الموبايل ده بس، واللوجو والختم مش بيترفعوا على النت.</p><button class="btn p" id="sx">احفظ</button></div></dialog>
 <dialog id="dc"><h2 id="ct"></h2><p class="hint" id="ch"></p><canvas id="cc"></canvas><h3>النتيجة</h3><div id="cr"></div><div class="two" style="margin-top:10px"><button class="btn p" id="cy">تمام، احفظه</button><button class="btn" id="cx">إلغاء</button></div></dialog>
 <dialog id="de"><h2>تعديل</h2><form class="stack" id="ef"><span class="sr" id="e_s"></span><label>الاسم في الفاتورة<input id="e_l" required></label><label>سعر البيع<input id="e_p" inputmode="numeric"></label><div class="two"><button class="btn p">احفظ</button><button type="button" class="btn" id="e_x">إلغاء</button></div></form></dialog>
+<dialog id="dx"><h2>مصاريف على الجهاز</h2><p class="hint">بتتحسب على سعر الشراء عشان تعرف التكلفة الحقيقية. العميل مش بيشوفها.</p><div id="x_l"></div><form class="stack" id="xf" style="margin-top:10px"><div class="chips" id="x_q"><button type="button" class="btn" data-r="ضريبة NTRA">ضريبة NTRA</button><button type="button" class="btn" data-r="صيانة">صيانة</button><button type="button" class="btn" data-r="شحن">شحن</button></div><label>السبب<input id="x_r" autocomplete="off" required></label><label>المبلغ<input id="x_a" inputmode="numeric" autocomplete="off" required></label><button class="btn p">ضيف</button><button type="button" class="btn" id="x_x">تمام</button></form></dialog>
+<dialog id="dh"><div class="top"><button class="btn hide" id="h_k">رجوع</button><h2 id="h_h"></h2><button class="btn" id="h_x">قفل</button></div><div class="stack" id="h_f"><div class="chips" id="h_t"><button class="btn" data-t="inv">الفواتير</button><button class="btn" data-t="cust">العملاء</button><button class="btn" data-t="dev">الأجهزة</button></div><input id="h_q" type="search" autocomplete="off" aria-label="دوّر في السجل"></div><div id="h_b" style="margin-top:12px"></div></dialog>
 <dialog id="da"><h2 id="a_t"></h2><form class="stack" id="af">
 <p class="hint">اقرا باركود المنتج (UPC) عشان نعرف الجهاز إيه، أو صوّر العلبة كلها.</p><div class="two"><button type="button" class="btn p" id="a_c">اقرا الـUPC</button><button type="button" class="btn" id="a_f">صورة العلبة</button></div><p class="hint" id="a_m" role="status"></p>
 <label>UPC<input id="a_u" inputmode="numeric" dir="ltr" autocomplete="off"></label><label>السيريال<input id="a_s" dir="ltr" autocomplete="off" autocapitalize="characters" required></label><label>IMEI (لو موبايل)<input id="a_i" dir="ltr" inputmode="numeric" autocomplete="off"></label>
@@ -158,23 +164,34 @@ const save=()=>LS.set("sale.cart",cart),total=c=>c.a.reduce((t,x)=>t+(x.pr||0),0
 function msg(k,t,s,extra){$("msg").innerHTML=t?row(k,t,s,extra):""}
 const row=(k,t,s,x)=>`<div class="${k}"><span><bdi>${esc(t)}</bdi>${s?` <span class="sr">${esc(s)}</span>`:""}</span>${x?`<button data-new="${esc(JSON.stringify(x))}">إضافة</button>`:""}</div>`;
 $("msg").onclick=e=>{const d=e.target.dataset.new;if(d)openAdd(JSON.parse(d))};
-const ADD=$("nw").innerHTML,sold=s=>hist.some(h=>h.a.some(a=>a.serial===s));const low=x=>{const b=buys.find(b=>b.serial===x.serial);return b&&b.cost&&x.pr&&x.pr<b.cost};
+const ADD=$("nw").innerHTML,sold=s=>hist.some(h=>h.a.some(a=>a.serial===s));
+/* ---- what a device really cost: purchase plus tax, repair or anything else spent on it ---- */
+let COST=LS.get("sale.cost")||{},spent=LS.get("sale.spent")||{};
+const costOf=s=>{const b=buys.find(b=>b.serial===s),c=COST[s];return{base:b?b.cost||null:c?.[0]||null,ex:[...(b?[]:c?.[1]||[]),...(spent[s]||[])]}};
+/* null when the price is fine or the cost is unknown; otherwise the reason in words */
+function low(x){if(!x.pr)return null;const{base,ex}=costOf(x.serial);if(!base)return null;const more=ex.reduce((t,e)=>t+e.a,0),tot=base+more;if(x.pr>=tot)return null;
+  const parts=ex.map(e=>`${e.r} ${money(e.a)}`).join(" + "),t=x.pr<base?`أقل من سعر الشراء بـ ${money(base-x.pr)} (الشراء ${money(base)})`+(ex.length?`، وبعد ${parts} يبقى أقل من التكلفة بـ ${money(tot-x.pr)}`:""):`فوق سعر الشراء، بس أقل من التكلفة بـ ${money(tot-x.pr)} بسبب: ${parts}`;return{t,k:x.pr+"|"+tot}}
+const okd=x=>{const l=low(x);return!l||x.ok===l.k};
+function why(x,i){const l=low(x),{base,ex}=costOf(x.serial);return(l?x.ok===l.k?`<div class="wy done"><span>${esc(l.t)}</span><b>وافقت ✓</b></div>`:`<div class="wy"><span>${esc(l.t)}</span><button type="button" data-ok="${i}">موافق</button></div>`:!base?`<div class="hint">سعر الشراء مش معروف هنا، فمش هينبهك لو بعت بأقل</div>`:"")+`<button type="button" class="ad" data-sp="${i}">${ex.length?"مصاريف الجهاز: "+money(ex.reduce((t,e)=>t+e.a,0)):"+ مصاريف على الجهاز (ضريبة، صيانة…)"}</button>`}
+async function loadCosts(){try{const t=await token(),r=await fetch(URL_+"/rest/v1/item_costs?select=serial,cost,extras",{headers:{apikey:KEY,Authorization:"Bearer "+t}});if(!r.ok)return;COST=Object.fromEntries((await r.json()).map(c=>[c.serial,[+c.cost||0,(c.extras||[]).map(e=>({r:String(e.r),a:+e.a||0}))]]));LS.set("sale.cost",COST);if(!document.activeElement?.dataset?.pr)draw()}catch{}}
+let sp=null;function spent2(){const l=spent[sp]||[],f=costOf(sp).ex.length-l.length;$("x_l").innerHTML=costOf(sp).ex.map((e,i)=>`<div class="rl"><span>${esc(e.r)}</span><span><b>${money(e.a)}</b>${i>=f?`<button type="button" class="ico del" data-xd="${i-f}" aria-label="حذف ${esc(e.r)}">${BIN}</button>`:""}</span></div>`).join("")||`<p class="hint">مفيش مصاريف متسجلة على الجهاز ده.</p>`}
+$("x_l").onclick=e=>{const i=e.target.closest("[data-xd]")?.dataset.xd;if(i==null)return;spent[sp].splice(i,1);if(!spent[sp].length)delete spent[sp];LS.set("sale.spent",spent);spent2();draw()};
+$("x_q").onclick=e=>{const r=e.target.dataset.r;if(r){$("x_r").value=r;$("x_a").focus()}};
+$("xf").onsubmit=e=>{e.preventDefault();const r=$("x_r").value.trim(),a=num($("x_a").value);if(!r||!a)return;(spent[sp]??=[]).push({r,a,at:new Date().toISOString()});LS.set("sale.spent",spent);$("x_r").value=$("x_a").value="";document.activeElement?.blur();spent2();draw()};$("x_x").onclick=()=>$("dx").close();
 function draw(){
   $("ic").textContent=cart.a.length||"";$("tt").textContent=money(total(cart));
-  $("il").innerHTML=cart.a.map((x,i)=>`<div class="it"><div><bdi class="n" dir="ltr">${esc(x.label)}</bdi><br><span class="sr">${esc(x.serial)}</span></div><span class="ac"><button class="ico" data-ed="${i}" aria-label="تعديل ${esc(x.serial)}">${PEN}</button><button class="ico del" data-rm="${i}" aria-label="حذف ${esc(x.serial)}">${BIN}</button></span><input inputmode="numeric" data-pr="${i}" value="${x.pr?money(x.pr):""}" placeholder="السعر" aria-label="سعر ${esc(x.label)}"><span class="warn${low(x)?"":" hide"}">السعر أقل من سعر الشراء</span></div>`).join("")||`<div class="empty">اقرا باركود أول جهاز عشان يظهر هنا</div>`;
+  $("il").innerHTML=cart.a.map((x,i)=>`<div class="it"><div><bdi class="n" dir="ltr">${esc(x.label)}</bdi><br><span class="sr">${esc(x.serial)}</span></div><span class="ac"><button class="ico" data-ed="${i}" aria-label="تعديل ${esc(x.serial)}">${PEN}</button><button class="ico del" data-rm="${i}" aria-label="حذف ${esc(x.serial)}">${BIN}</button></span><input inputmode="numeric" data-pr="${i}" value="${x.pr?money(x.pr):""}" placeholder="السعر" aria-label="سعر ${esc(x.label)}"><div class="why">${why(x,i)}</div></div>`).join("")||`<div class="empty">اقرا باركود أول جهاز عشان يظهر هنا</div>`;
   if(document.activeElement!==$("cu"))$("cu").value=cart.cu;if(document.activeElement!==$("cp"))$("cp").value=cart.cp;
-  for(const b of $("py").children)b.setAttribute("aria-pressed",b.dataset.p===cart.py);
   $("bsx").classList.toggle("hide",!buys.length);$("bt").textContent=buys.length;$("bl").innerHTML=buys.map((b,i)=>`<div class="it"><div><bdi class="n" dir="ltr">${esc(b.label)}</bdi><br><span class="sr">${esc(b.serial)}</span><br><span class="hint">${esc(b.sup)}${b.cost?" · "+money(b.cost):" · من غير سعر"}${sold(b.serial)?" · اتباع":cart.a.some(a=>a.serial===b.serial)?" · في الفاتورة":""}</span></div><span class="ac">${sold(b.serial)||cart.a.some(a=>a.serial===b.serial)?"":`<button class="ico add" data-bc="${i}" aria-label="ضيف للفاتورة">${ADD}</button>`}<button class="ico" data-be="${i}" aria-label="تعديل">${PEN}</button><button class="ico del" data-bd="${i}" aria-label="حذف">${BIN}</button></span></div>`).join("");
   $("hs").classList.toggle("hide",!hist.length);$("ht").textContent=money(hist.reduce((t,h)=>t+total(h),0));
-  $("hl").innerHTML=hist.map((h,i)=>`<button class="row" data-h="${i}"><span>${esc(h.cu)}<small>${esc(h.no)} · ${h.a.length===1?"جهاز واحد":h.a.length===2?"جهازين":h.a.length+" أجهزة"} · ${esc(h.py)}</small></span><b>${money(total(h))}</b></button>`).reverse().join("")}
+  $("hl").innerHTML=hist.slice(-3).reverse().map(inv).join("")}
 $("il").oninput=e=>{const i=e.target.dataset.pr;if(i==null)return;cart.a[i].pr=num(e.target.value);$("tt").textContent=money(total(cart));save()};
-$("il").onchange=e=>{const i=e.target.dataset.pr;if(i==null)return;const a=cart.a[i],w=e.target.parentNode.querySelector(".warn");e.target.value=a.pr?money(a.pr):"";w.classList.toggle("hide",!low(a))};
+$("il").onchange=e=>{const i=e.target.dataset.pr;if(i==null)return;const a=cart.a[i];e.target.value=a.pr?money(a.pr):"";e.target.parentNode.querySelector(".why").innerHTML=why(a,i)};
 let ed=null;$("il").addEventListener("click",e=>{const i=e.target.closest("[data-ed]")?.dataset.ed;if(i==null)return;const a=cart.a[i],b=buys.find(b=>b.serial===a.serial);if(b)return openAdd(b,b);ed=a;$("e_s").textContent=a.serial;$("e_l").value=a.label;$("e_p").value=a.pr||"";$("de").showModal()});
 $("ef").onsubmit=e=>{e.preventDefault();ed.label=$("e_l").value.trim();ed.pr=num($("e_p").value);save();draw();$("de").close()};$("e_x").onclick=()=>$("de").close();
 $("bl").onclick=e=>{const b=e.target.closest("button")?.dataset;if(!b)return;if(b.bc!=null)msg(...add({x:buys[b.bc]}));else if(b.be!=null)openAdd(buys[b.be],buys[b.be]);else if(b.bd!=null){const x=buys[b.bd];if(sold(x.serial))return msg("x","الجهاز ده في فاتورة. امسح الفاتورة الأول");if(!confirm("تحذف الجهاز ده؟"))return;buys.splice(b.bd,1);cart.a=cart.a.filter(a=>a.serial!==x.serial);LS.set("sale.buys",buys);save();draw()}};
-$("il").onclick=e=>{const i=e.target.closest("[data-rm]")?.dataset.rm;if(i==null)return;cart.a.splice(i,1);save();draw()};
+$("il").onclick=e=>{const d=e.target.dataset;if(d.ok!=null){const a=cart.a[d.ok];a.ok=low(a)?.k;a.okAt=new Date().toISOString();save();draw();return}if(d.sp!=null){sp=cart.a[d.sp].serial;$("x_r").value=$("x_a").value="";spent2();$("dx").showModal();return}const i=e.target.closest("[data-rm]")?.dataset.rm;if(i==null)return;cart.a.splice(i,1);save();draw()};
 $("cu").oninput=e=>{cart.cu=e.target.value;save()};$("cp").oninput=e=>{cart.cp=e.target.value;save()};
-$("py").onclick=e=>{const p=e.target.dataset.p;if(p){cart.py=p;save();draw()}};
 /* returns what happened: ok added, d already here, x cannot be sold */
 function add(c){const s=c.x?c.x.serial:c.s;
   if(!c.x)return["x","مش موجود في المخزون",s,{serial:s,...c.near}];
@@ -360,7 +377,7 @@ $("cx").onclick=()=>$("dc").close();
 $("cy").onclick=()=>{let o=cs.out,ok=false;for(const M of[900,600,400]){const k=Math.min(1,M/Math.max(o.width,o.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(o.width*k));c.height=Math.max(1,Math.round(o.height*k));const x=c.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(o,0,0,c.width,c.height);if(LS.set("sale."+imKey,c.toDataURL("image/png"))){ok=true;break}}if(!ok)alert("الصورة كبيرة وماتحفظتش");$("dc").close();if(imKey==="stamp"){$("k_sh").value="";$("k_sa").value=$("r_sa").value=0}pics();prev()};
 
 /* ---- how the invoice looks: every change shows at once ---- */
-const KF={name:"s_name",phone:"s_phone",addr:"s_addr",c1:"k_c1",c2:"k_c2",ls:"k_ls",pz:"k_pz",sw:"k_sw",sh:"k_sh",sa:"k_sa",sx:"k_sx",sy:"k_sy",ar:"k_ar",tt:"k_tt",ft:"k_ft",im:"k_im",py:"k_py"};
+const KF={name:"s_name",phone:"s_phone",addr:"s_addr",c1:"k_c1",c2:"k_c2",ls:"k_ls",pz:"k_pz",sw:"k_sw",sh:"k_sh",sa:"k_sa",sx:"k_sx",sy:"k_sy",ar:"k_ar",tt:"k_tt",ft:"k_ft",im:"k_im"};
 const dec=(v,d=0)=>{const n=parseFloat(String(v).replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[,،٫]/g,".").replace(/[−–]/g,"-"));return isFinite(n)?n:d},cap=(v,a,b)=>Math.max(a,Math.min(b,v)),r1=n=>Math.round(n*10)/10;
 const form=()=>({...Object.fromEntries(Object.entries(KF).map(([k,i])=>[k,$(i).type==="checkbox"?$(i).checked:$(i).type==="range"?+$(i).value:$(i).value.trim()])),sw:cap(dec($("k_sw").value,5.8),.5,20),sh:cap(dec($("k_sh").value,0),0,28),sa:cap(dec($("k_sa").value),-180,180)});
 const ratio=()=>{const m=$("m_stamp");return m.naturalWidth?m.naturalHeight/m.naturalWidth:.5};
@@ -375,7 +392,7 @@ $("m_stamp").onload=()=>{if(!dec($("k_sh").value,0))sizeTo(dec($("k_sw").value,5
 {const im=$("k_prev");let g=null;const P=e=>{const r=im.getBoundingClientRect();return[(e.clientX-r.left)/r.width*stampBox.W,(e.clientY-r.top)/r.height*stampBox.H]};
   im.onpointerdown=e=>{const b=stampBox;if(!b?.w)return;const[x,y]=P(e);if(Math.abs(x-b.cx)>b.w/2+90||Math.abs(y-b.cy)>b.h/2+90)return;g=[x-b.cx,y-b.cy];try{im.setPointerCapture(e.pointerId)}catch{}};
   im.onpointermove=e=>{if(!g)return;const b=stampBox,[x,y]=P(e);$("k_sx").value=(x-g[0])/b.W*100;$("k_sy").value=(y-g[1]-b.t/2-b.y0)/b.cm;prev(0)};im.onpointerup=im.onpointercancel=()=>{g=null}}
-let pt=0,pn=0;let pb=false,pq=false;function prev(ms=60){clearTimeout(pt);pt=setTimeout(async()=>{if(pb){pq=true;return}pb=true;try{const n=++pn,l=(cart.a.length?cart.a:items.slice(0,2)).slice(0,3).map(a=>({...a,pr:a.pr||10000})),c=(await pages({no:"T-0",d:"2027/1/1",a:l.length?l:[{serial:"S0000000000",label:"جهاز",pr:10000}],cu:cart.cu||"اسم العميل",cp:cart.cp,py:cart.py||"كاش"},form()))[0];if(n===pn)$("k_prev").src=c.toDataURL("image/jpeg",.8)}finally{pb=false;if(pq){pq=false;prev(0)}}},ms)}
+let pt=0,pn=0;let pb=false,pq=false;function prev(ms=60){clearTimeout(pt);pt=setTimeout(async()=>{if(pb){pq=true;return}pb=true;try{const n=++pn,l=(cart.a.length?cart.a:items.slice(0,2)).slice(0,3).map(a=>({...a,pr:a.pr||10000})),c=(await pages({no:"T-0",d:"2027/1/1",a:l.length?l:[{serial:"S0000000000",label:"جهاز",pr:10000}],cu:cart.cu||"اسم العميل",cp:cart.cp},form()))[0];if(n===pn)$("k_prev").src=c.toDataURL("image/jpeg",.8)}finally{pb=false;if(pq){pq=false;prev(0)}}},ms)}
 /* ---- names: green when known, yellow while typing, red when new ---- */
 // list = [name, account]; comes from behind the sign-in, plus what was added on this phone
 let NM=LS.get("sale.nm")||[],mine=LS.get("sale.names")||[];
@@ -427,7 +444,7 @@ async function pages(h,S=shopInfo()){
     let ty=y+14;if(S.name){ty+=56;T(S.name,tx,ty,{s:62,w:700,c:S.c1,m:tx-640})}if(S.phone){ty+=52;T(S.phone,tx,ty,{s:32,c:"#5f5f5f",d:"ltr"})}if(S.addr){ty+=46;T(S.addr,tx,ty,{s:30,c:"#5f5f5f",m:tx-640})}
     T(S.tt,M,y+66,{s:54,w:700,a:"left"});T("رقم "+h.no,M,y+120,{s:32,a:"left"});T("التاريخ "+h.d,M,y+168,{s:32,a:"left"});
     y=345;x.fillStyle="#fff3cd";x.fillRect(M,y,W-2*M,64);T("تجربة · الفاتورة دي مش متسجلة في الحسابات",W/2,y+43,{s:30,w:500,a:"center",c:"#6b4e00"});
-    y=490;T("العميل",R,y,{s:28,c:"#5f5f5f"});T(h.cu,R,y+52,{s:42,w:700,m:800});if(h.cp)T(h.cp,R,y+100,{s:32,d:"ltr"});if(S.py){T("طريقة الدفع",M,y,{s:28,a:"left",c:"#5f5f5f"});T(h.py,M,y+52,{s:42,w:700,a:"left"})}
+    y=490;T("العميل",R,y,{s:28,c:"#5f5f5f"});T(h.cu,R,y+52,{s:42,w:700,m:800});if(h.cp)T(h.cp,R,y+100,{s:32,d:"ltr"});
     y=650;if(part.length){x.fillStyle=S.c1;x.fillRect(M,y,W-2*M,70);T("الصنف",R-90,y+47,{s:32,w:700,c:on});T("م",R-36,y+47,{s:32,w:700,c:on,a:"center"});T("السعر",M+30,y+47,{s:32,w:700,c:on,a:"left"});y+=70;
       part.forEach((a,i)=>{T(p*PER+i+1,R-36,y+62,{s:32,a:"center"});T(a.label.replace(" · غير محدد",""),R-90,y+48,{s:34,w:500,d:"ltr",m:960});T("S/N "+a.serial.replace(/^S(?=[A-Z0-9]{10}$)/,"")+(a.imei&&S.im?"    IMEI "+a.imei:""),R-90,y+92,{s:28,c:"#5f5f5f",d:"ltr",m:960});T(money(a.pr),M+30,y+62,{s:38,w:700,a:"left",d:"ltr"});y+=112;line(y)})}
     if(p===parts.length-1){y+=50;T("الإجمالي",R-36,y+62,{s:44,w:700});T(money(total(h))+" جنيه",M+30,y+62,{s:56,w:700,a:"left",c:S.c2});y+=100;line(y,S.c2,4);
@@ -441,19 +458,45 @@ async function pdf(cs,pz="A4"){const[PW,PH]=PAGE[pz];const E=new TextEncoder(),b
     obj(n,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${PW} ${PH}]/Resources<</XObject<</I ${n+2} 0 R>>>>/Contents ${n+1} 0 R>>`);obj(n+1,`<</Length ${s.length}>>stream\n${s}\nendstream`);
     obj(n+2,`<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>stream\n`,j,"\nendstream")}
   const x=len;put(`xref\n0 ${off.length}\n0000000000 65535 f \n`+off.slice(1).map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("")+`trailer<</Size ${off.length}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);return new Blob(buf,{type:"application/pdf"})}
+/* ---- history: each invoice, each customer, each device. For the shop only, never on the PDF ---- */
+const PAYS=["كاش","بنك","على الحساب"],when=s=>{const d=new Date(s);return isNaN(d)?"":`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} ${d.getHours()%12||12}:${String(d.getMinutes()).padStart(2,"0")} ${d.getHours()<12?"ص":"م"}`},nDev=n=>n===1?"جهاز واحد":n===2?"جهازين":n+(n>10?" جهاز":" أجهزة"),nInv=n=>n===1?"فاتورة واحدة":n===2?"فاتورتين":n+(n>10?" فاتورة":" فواتير");
+const acct=n=>known(n)?.[1]||n,keepH=()=>LS.set("sale.trial",hist),payTxt=p=>p?esc(p):`<span class="badt">الدفع لسه ماتحددش</span>`;
+function setPay(h,p){if(h.py===p)return;(h.log??=[]).push({at:new Date().toISOString(),t:h.py?`الدفع اتغيّر من ${h.py} إلى ${p}`:`الدفع: ${p}`});h.py=p;keepH();draw()}
+const payChips=h=>`<div class="chips">${PAYS.map(p=>`<button type="button" class="btn" data-pay="${p}" aria-pressed="${h.py===p}">${p}</button>`).join("")}</div>`;
+let tab="inv",at=null; // at = what is open inside the history, or null for the list
+const hrow=(a,big,small,end,ltr)=>`<button class="row" ${a}><span><bdi${ltr?' dir="ltr"':""}>${esc(big)}</bdi><small>${small}</small></span><b>${end}</b></button>`,inv=h=>hrow(`data-i="${hist.indexOf(h)}"`,h.cu,`${esc(h.no)} · ${nDev(h.a.length)} · ${payTxt(h.py)}`,money(total(h)));
+function people2(){const m=new Map();for(const h of hist){const k=plain(acct(h.cu));if(!m.has(k))m.set(k,{n:acct(h.cu),l:[]});m.get(k).l.push(h)}return[...m.values()]}
+const saleOf=s=>{for(const h of hist){const a=h.a.find(a=>a.serial===s);if(a)return{h,a}}return null};
+const fact=(k,v)=>`<div class="rl"><span>${k}</span><b>${v}</b></div>`,ev=(t,h,s)=>`<div class="ev"><b>${h}</b>${s?`<br>${s}`:""}<small>${t||""}</small></div>`;
+function hist2(){const B=$("h_b"),q=$("h_q").value.trim(),p=plain(q),s=norm(q);$("h_k").classList.toggle("hide",!at);$("h_f").classList.toggle("hide",!!at);for(const b of $("h_t").children)b.setAttribute("aria-pressed",b.dataset.t===tab);
+  if(!at){$("h_h").textContent="السجل";$("h_q").placeholder=tab==="inv"?"رقم الفاتورة أو العميل أو السيريال":tab==="cust"?"اسم العميل":"السيريال أو الموديل أو الإيمي";let h="";
+    if(tab==="inv"){const l=hist.filter(h=>!q||h.no.toLowerCase().includes(q.toLowerCase())||plain(h.cu).includes(p)||(s.length>2&&h.a.some(a=>norm(a.serial).includes(s)))).reverse();h=l.map(inv).join("")}
+    else if(tab==="cust"){h=people2().filter(c=>!q||plain(c.n).includes(p)||c.l.some(h=>plain(h.cu).includes(p))).map(c=>hrow(`data-c="${esc(c.n)}"`,c.n,nInv(c.l.length),money(c.l.reduce((t,h)=>t+total(h),0)))).join("")}
+    else{const m=new Map();for(const x of all())m.set(x.serial,x);for(const h of hist)for(const a of h.a)if(!m.has(a.serial))m.set(a.serial,a);const l=[...m.values()].filter(x=>q?plain(x.label).includes(p)||(s.length>2&&(norm(x.serial).includes(s)||(x.imei||"").includes(s))):sold(x.serial)||buys.some(b=>b.serial===x.serial));h=l.slice(0,60).map(x=>{const o=saleOf(x.serial);return hrow(`data-s="${esc(x.serial)}"`,x.label,`<span class="sr">${esc(x.serial)}</span>`,o?"اتباع":"متوفر",1)}).join("")+(l.length>60?`<div class="empty">فيه ${l.length-60} كمان، اكتب في البحث</div>`:"")}
+    B.innerHTML=h?`<div class="box">${h}</div>`:`<div class="empty">${q?"مفيش حاجة بالاسم أو الرقم ده":tab==="dev"?"اكتب سيريال أو موديل في البحث":"لسه مفيش فواتير"}</div>`;return}
+  if(at.i){const h=at.i;$("h_h").textContent="فاتورة "+h.no;B.innerHTML=`<div class="box pad">${fact("العميل",`<button class="lnk2" data-c="${esc(acct(h.cu))}">${esc(h.cu)}</button>`)}${h.cp?fact("الموبايل",`<bdi dir="ltr">${esc(h.cp)}</bdi>`):""}${fact("التاريخ",h.at?when(h.at):esc(h.d))}${fact("الإجمالي",money(total(h)))}</div><h2>طريقة الدفع</h2>${payChips(h)}<h2>الأجهزة</h2><div class="box">${h.a.map(a=>hrow(`data-s="${esc(a.serial)}"`,a.label,`<span class="sr">${esc(a.serial)}</span>${a.why?`<br><span class="badt">${esc(a.why)}</span>`:""}`,money(a.pr),1)).join("")}</div><h2>اللي حصل</h2><div class="box pad">${ev(h.at?when(h.at):h.d,"الفاتورة اتعملت")}${h.a.filter(a=>a.why).map(a=>ev(when(a.okAt),"وافقت على سعر أقل من التكلفة",`<bdi dir="ltr">${esc(a.label)}</bdi><br>${esc(a.why)}`)).join("")}${(h.log||[]).map(l=>ev(when(l.at),esc(l.t))).join("")}</div><button class="btn p" data-pdf="1" style="width:100%;margin-top:14px">افتح الـPDF</button>`}
+  else if(at.c){const c=people2().find(c=>plain(c.n)===plain(at.c));$("h_h").textContent=at.c;if(!c){B.innerHTML=`<div class="empty">مفيش فواتير</div>`;return}const sum=f=>c.l.filter(f).reduce((t,h)=>t+total(h),0),un=sum(h=>!h.py);B.innerHTML=`<div class="box pad">${fact("الإجمالي",money(sum(()=>1)))}${PAYS.map(p=>fact(p,money(sum(h=>h.py===p)))).join("")}${un?fact(`<span class="badt">الدفع لسه ماتحددش</span>`,money(un)):""}</div><h2>الفواتير<span>${c.l.length}</span></h2><div class="box">${c.l.slice().reverse().map(inv).join("")}</div>`}
+  else{const s=at.s,o=saleOf(s),b=buys.find(b=>b.serial===s),x=b||all().find(x=>x.serial===s)||o?.a||{},C=o?.a.base!=null||o?.a.ex?{base:o.a.base,ex:o.a.ex||[]}:costOf(s);$("h_h").textContent="سجل الجهاز";
+    B.innerHTML=`<div class="box pad"><b><bdi dir="ltr">${esc(x.label||o?.a.label)}</bdi></b><br><span class="sr">${esc(s)}</span>${x.imei?`<br><span class="sr">IMEI ${esc(x.imei)}</span>`:""}</div><h2>اللي حصل</h2><div class="box pad">${b?ev(when(b.at),`شراء من ${esc(b.sup)}`,`${b.cost?money(b.cost):"السعر مش معروف"} · ${payTxt(b.bpy)}`):ev("","موجود في قايمة المخزون",C.base?"سعر الشراء "+money(C.base):"سعر الشراء مش معروف هنا")}${C.ex.map(e=>ev("",esc(e.r),money(e.a))).join("")}${o?ev(o.h.at?when(o.h.at):o.h.d,`بيع لـ ${esc(o.h.cu)}`,`${money(o.a.pr)} · ${payTxt(o.h.py)}${o.a.why?`<br><span class="badt">${esc(o.a.why)}</span>`:""}`):""}</div>${o?`<button class="btn" data-i="${hist.indexOf(o.h)}" style="width:100%;margin-top:14px">افتح فاتورة ${esc(o.h.no)}</button>`:""}`}}
+const trail=[];const go=x=>{trail.push(at);at=x;hist2();$("dh").scrollTop=0};
+function openHist(x=null){trail.length=0;at=x;$("h_q").value="";if(!$("dh").open)$("dh").showModal();hist2();$("dh").scrollTop=0}
+$("sj").onclick=()=>openHist();$("h_x").onclick=()=>$("dh").close();$("h_k").onclick=()=>{at=trail.pop()||null;hist2()};$("h_q").oninput=hist2;$("h_t").onclick=e=>{const t=e.target.dataset.t;if(t){tab=t;$("h_q").value="";hist2()}};
+$("h_b").onclick=e=>{const d=e.target.closest("button")?.dataset;if(!d)return;if(d.i!=null)go({i:hist[d.i]});else if(d.c!=null)go({c:d.c});else if(d.s!=null)go({s:d.s});else if(d.pay){setPay(at.i,d.pay);hist2()}else if(d.pdf){const h=at.i;$("dh").close();view(h)}};
+$("p_p").onclick=e=>{const p=e.target.dataset.pay;if(p){setPay(cur,p);$("p_p").innerHTML=payChips(cur)}};$("p_h").onclick=()=>{$("dp").close();openHist({i:cur})};
+
 let file=null,cur=null;
-async function view(h){cur=h;file=null;$("ps").disabled=$("pd").disabled=true;$("pt").textContent="فاتورة "+h.no;$("pv").innerHTML="";if(!$("dp").open)$("dp").showModal();
+async function view(h){cur=h;file=null;$("p_p").innerHTML=payChips(h);$("ps").disabled=$("pd").disabled=true;$("pt").textContent="فاتورة "+h.no;$("pv").innerHTML="";if(!$("dp").open)$("dp").showModal();
   const cs=await pages(h);for(const c of cs){const i=new Image();i.alt="صورة الفاتورة";i.src=c.toDataURL("image/jpeg",.8);$("pv").append(i)}file=new File([await pdf(cs,shopInfo().pz)],`invoice-${h.no}.pdf`,{type:"application/pdf"});$("ps").disabled=$("pd").disabled=false}
 function down(){const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),8000)}
 $("ps").onclick=async()=>{try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:"فاتورة "+cur.no});return}}catch(e){if(e.name==="AbortError")return}down()};
 $("pd").onclick=down;$("px").onclick=()=>$("dp").close();
 $("pr").onclick=()=>{if(!confirm("تمسح فاتورة التجربة دي؟"))return;hist=hist.filter(h=>h!==cur);LS.set("sale.trial",hist);$("dp").close();draw()};
-$("hl").onclick=e=>{const b=e.target.closest("[data-h]");if(b)view(hist[b.dataset.h])};
+$("hl").onclick=e=>{const b=e.target.closest("[data-i]");if(b)openHist({i:hist[b.dataset.i]})};
 $("mk").onclick=()=>{const no=t=>{msg("x",t);$("msg").scrollIntoView({block:"center"})};
-  if(!cart.a.length)return no("ضيف جهاز الأول");if(cart.a.some(a=>!a.pr))return no("اكتب سعر كل جهاز");if(!cart.cu.trim())return no("اكتب اسم العميل");fC.end();if(fC.bad()){fC.el.scrollIntoView({block:"center"});return}if(!cart.py)return no("اختار طريقة الدفع");
-  const d=new Date(),n=(LS.get("sale.n")||0)+1;LS.set("sale.n",n);const h={no:"T-"+n,d:`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`,a:cart.a,cu:cart.cu.trim(),cp:cart.cp.trim(),py:cart.py};
+  if(!cart.a.length)return no("ضيف جهاز الأول");if(cart.a.some(a=>!a.pr))return no("اكتب سعر كل جهاز");if(!cart.cu.trim())return no("اكتب اسم العميل");fC.end();if(fC.bad()){fC.el.scrollIntoView({block:"center"});return}const un=cart.a.findIndex(a=>!okd(a));if(un>=0){no("فيه جهاز سعره أقل من التكلفة. راجع السبب ودوس موافق");$("il").children[un].scrollIntoView({block:"center"});return}
+  const d=new Date(),n=(LS.get("sale.n")||0)+1;LS.set("sale.n",n);const h={no:"T-"+n,d:`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`,at:d.toISOString(),a:cart.a.map(({ok,okAt,...a})=>{const l=low(a),c=costOf(a.serial);return{...a,base:c.base,ex:c.ex,...(l?{why:l.t,okAt}:{})}}),cu:cart.cu.trim(),cp:cart.cp.trim(),py:"",log:[]};
   hist.push(h);LS.set("sale.trial",hist);cart={a:[],cu:"",cp:"",py:""};save();msg("","");draw();fC.reset();view(h)};
-fC.reset();boot().then(()=>au&&loadNames());
+fC.reset();boot().then(()=>{if(au){loadNames();loadCosts()}});
 }
 </script>
 </body></html>
