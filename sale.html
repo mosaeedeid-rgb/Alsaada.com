@@ -71,7 +71,7 @@ input[type=range]{padding:0;border:0;min-height:36px;accent-color:var(--g);backg
 .nm{outline:none!important;transition:box-shadow .12s}.nm[data-st=ty]{border-color:#eab308;box-shadow:0 0 0 3px #eab308}.nm[data-st=ok]{border-color:#22a55b;box-shadow:0 0 0 3px #22a55b}.nm[data-st=no]{border-color:#e0352b;box-shadow:0 0 0 3px #e0352b}.nm:focus:not([data-st=ty]):not([data-st=ok]):not([data-st=no]){border-color:#eab308;box-shadow:0 0 0 3px #eab308}
 .nmx{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}.nmx:empty{display:none}.nmx button:not(.ico){min-height:40px;border-radius:99px;border:1.5px solid var(--line);background:var(--panel);padding:4px 14px;font-size:15px}.nmx .bk{border-style:dashed!important;color:var(--mute)}
 #pvw{position:sticky;top:-16px;z-index:3;margin:0 -16px;padding:8px 16px;background:var(--panel);border-bottom:1px solid var(--line)}#k_prev{width:auto!important;max-width:100%;height:42dvh;margin:0 auto;touch-action:none}
-.sl{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:2px 10px;align-items:center}.sl span{grid-column:1/-1}.sl input[inputmode]{text-align:center;padding:6px;min-height:44px}
+.rg,.sl{font-size:15px;color:var(--mute)}.rg input{display:block;margin-top:4px;touch-action:pan-y}.sl{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:2px 10px;align-items:center}.sl span{grid-column:1/-1}.sl input[inputmode]{text-align:center;padding:6px;min-height:44px}
 </style>
 </head>
 <body>
@@ -104,13 +104,14 @@ input[type=range]{padding:0;border:0;min-height:36px;accent-color:var(--g);backg
 <dialog id="ds"><h2>شكل الفاتورة</h2><div class="stack"><div id="pvw"><img id="k_prev" alt="معاينة الفاتورة، اسحب الختم بصباعك" draggable="false"></div>
 <label>مقاس الورقة<select id="k_pz"><option value="A4">A4 (21 × 29.7 سم)</option><option value="A5">A5 (14.8 × 21 سم)</option></select></label>
 <h3>اللوجو</h3><div class="im"><img id="m_logo" alt="اللوجو" class="hide"><i id="e_logo"></i><span id="n_logo" class="hint"></span><button class="btn" data-im="logo">اختار</button><button class="ico del" data-dl="logo" aria-label="شيل اللوجو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button></div>
-<label>حجم اللوجو<input type="range" id="k_ls" min="40" max="200"></label>
+<div class="rg"><span id="l_k_ls">حجم اللوجو</span><input type="range" id="k_ls" min="40" max="200" aria-labelledby="l_k_ls"></div>
 <h3>الختم</h3><div class="im"><img id="m_stamp" alt="الختم" class="hide"><i id="e_stamp"></i><span class="hint">بياخد الختم بس ويمسح اللي حواليه</span><button class="btn" data-im="stamp">اختار</button><button class="ico del" data-dl="stamp" aria-label="شيل الختم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button></div>
 <p class="hint">اسحب الختم بصباعك على الفاتورة فوق، أو استخدم السلايد.</p>
-<div class="two"><label>عرض الختم (سم)<input id="k_sw" inputmode="decimal" dir="ltr"></label><label>ارتفاع الختم (سم)<input id="k_sh" inputmode="decimal" dir="ltr"></label></div><button type="button" class="btn" id="k_rt">رجّع نسبة الختم الأصلية</button>
-<label>الحجم<input type="range" id="r_sz" min="1" max="15" step="0.1"></label>
-<label class="sl"><span>لف الختم (درجة)</span><input type="range" id="r_sa" min="-180" max="180" step="1"><input id="k_sa" inputmode="text" dir="ltr" aria-label="زاوية الختم"></label>
-<label>يمين وشمال<input type="range" id="k_sx" min="0" max="100" step="0.5" dir="ltr"></label><label>فوق وتحت<input type="range" id="k_sy" min="-10" max="18" step="0.1" dir="ltr"></label>
+<div class="two"><label>عرض الختم (سم)<input id="k_sw" inputmode="decimal" dir="ltr"></label><label>ارتفاع الختم (سم)<input id="k_sh" inputmode="decimal" dir="ltr"></label></div>
+<div class="rg"><span id="l_r_sz">كبّر وصغّر الاتنين مع بعض</span><input type="range" id="r_sz" min="1" max="20" step="0.05" aria-labelledby="l_r_sz"></div>
+<button type="button" class="btn" id="k_rt">رجّع نسبة الختم الأصلية</button>
+<div class="sl"><span id="l_r_sa">لف الختم (درجة)</span><input type="range" id="r_sa" min="-180" max="180" step="1" aria-labelledby="l_r_sa"><input id="k_sa" inputmode="text" dir="ltr" aria-label="زاوية الختم"></div>
+<div class="rg"><span id="l_k_sx">يمين وشمال</span><input type="range" id="k_sx" min="0" max="100" step="0.5" dir="ltr" aria-labelledby="l_k_sx"></div><div class="rg"><span id="l_k_sy">فوق وتحت</span><input type="range" id="k_sy" min="-10" max="18" step="0.1" dir="ltr" aria-labelledby="l_k_sy"></div>
 <h3>بيانات المحل</h3><label>اسم المحل (سيبه فاضي لو اللوجو كفاية)<input id="s_name"></label><label>الموبايل<input id="s_phone" dir="ltr" style="text-align:right"></label><label>العنوان<input id="s_addr"></label>
 <h3>الألوان والكلام</h3><div class="two"><label>لون الجدول<input type="color" id="k_c1"></label><label>لون الإجمالي<input type="color" id="k_c2"></label></div>
 <label>عنوان الفاتورة<input id="k_tt"></label><label>كلام آخر الفاتورة (ضمان، استبدال…)<textarea id="k_ft" rows="3"></textarea></label>
@@ -363,10 +364,13 @@ const KF={name:"s_name",phone:"s_phone",addr:"s_addr",c1:"k_c1",c2:"k_c2",ls:"k_
 const dec=(v,d=0)=>{const n=parseFloat(String(v).replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[,،٫]/g,".").replace(/[−–]/g,"-"));return isFinite(n)?n:d},cap=(v,a,b)=>Math.max(a,Math.min(b,v)),r1=n=>Math.round(n*10)/10;
 const form=()=>({...Object.fromEntries(Object.entries(KF).map(([k,i])=>[k,$(i).type==="checkbox"?$(i).checked:$(i).type==="range"?+$(i).value:$(i).value.trim()])),sw:cap(dec($("k_sw").value,5.8),.5,20),sh:cap(dec($("k_sh").value,0),0,28),sa:cap(dec($("k_sa").value),-180,180)});
 const ratio=()=>{const m=$("m_stamp");return m.naturalWidth?m.naturalHeight/m.naturalWidth:.5};
-function sizeTo(w,k=ratio()){$("k_sw").value=r1(w);$("k_sh").value=r1(w*k);$("r_sz").value=w}
-$("r_sz").oninput=e=>{const w=dec($("k_sw").value,5.8),h=dec($("k_sh").value,0);sizeTo(+e.target.value,h&&w?h/w:ratio())};$("k_sw").oninput=()=>{$("r_sz").value=dec($("k_sw").value,5.8)};
-$("r_sa").oninput=e=>{$("k_sa").value=e.target.value};$("k_sa").oninput=e=>{$("r_sa").value=dec(e.target.value)};$("k_rt").onclick=()=>{sizeTo(dec($("k_sw").value,5.8));prev()};
-$("m_stamp").onload=()=>{if(!dec($("k_sh").value,0))sizeTo(dec($("k_sw").value,5.8))};
+let rk=0;const r2=n=>Math.round(n*100)/100,keepRk=()=>{const w=dec($("k_sw").value),h=dec($("k_sh").value);rk=w>0&&h>0?h/w:0;if(w>0)$("r_sz").value=w};
+function sizeTo(w,k=rk||ratio()){rk=k;w=Math.min(w,20,28/k);$("k_sw").value=r2(w);$("k_sh").value=r2(w*k);$("r_sz").value=w}
+$("r_sz").oninput=e=>sizeTo(+e.target.value);$("k_sw").oninput=$("k_sh").oninput=keepRk;
+// a number box left open would bring the keyboard back while sliding
+$("ds").addEventListener("pointerdown",e=>{const a=document.activeElement;if((e.target.type==="range"||e.target.id==="k_prev")&&a&&a!==e.target&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&a.type!=="range")a.blur()},true);
+$("r_sa").oninput=e=>{$("k_sa").value=e.target.value};$("k_sa").oninput=e=>{$("r_sa").value=dec(e.target.value)};$("k_rt").onclick=()=>{sizeTo(dec($("k_sw").value,5.8),ratio());prev()};
+$("m_stamp").onload=()=>{if(!dec($("k_sh").value,0))sizeTo(dec($("k_sw").value,5.8),ratio());else keepRk()};
 /* dragging the stamp on the preview */
 {const im=$("k_prev");let g=null;const P=e=>{const r=im.getBoundingClientRect();return[(e.clientX-r.left)/r.width*stampBox.W,(e.clientY-r.top)/r.height*stampBox.H]};
   im.onpointerdown=e=>{const b=stampBox;if(!b?.w)return;const[x,y]=P(e);if(Math.abs(x-b.cx)>b.w/2+90||Math.abs(y-b.cy)>b.h/2+90)return;g=[x-b.cx,y-b.cy];try{im.setPointerCapture(e.pointerId)}catch{}};
@@ -404,7 +408,7 @@ function nameField(id,set){const el=$(id),bx=document.createElement("div");bx.cl
   fields.push(F);return F}
 const fC=nameField("cu",v=>{cart.cu=v;save()}),fS=nameField("a_v");
 
-$("bs").onclick=()=>{const s=shopInfo();for(const[k,i]of Object.entries(KF))$(i).type==="checkbox"?$(i).checked=s[k]:$(i).value=s[k];$("r_sz").value=s.sw;$("r_sa").value=s.sa;if(!s.sh)$("k_sh").value="";pics();if($("m_stamp").complete&&!s.sh&&$("m_stamp").naturalWidth)sizeTo(s.sw);$("ds").showModal();$("ds").scrollTop=0;prev()};
+$("bs").onclick=()=>{const s=shopInfo();for(const[k,i]of Object.entries(KF))$(i).type==="checkbox"?$(i).checked=s[k]:$(i).value=s[k];$("r_sz").value=s.sw;$("r_sa").value=s.sa;if(!s.sh)$("k_sh").value="";pics();if($("m_stamp").complete&&!s.sh&&$("m_stamp").naturalWidth)sizeTo(s.sw,ratio());else keepRk();$("ds").showModal();$("ds").scrollTop=0;prev()};
 $("ds").addEventListener("input",()=>prev());$("ds").onclick=e=>{const d=e.target.closest("button")?.dataset;if(d?.im){imKey=d.im;$("fi").value="";$("fi").click()}else if(d?.dl){LS.set("sale."+d.dl,null);pics();prev()}};
 $("sx").onclick=()=>{LS.set("sale.shop",form());for(const f of fields)f.paint();$("ds").close()};
 
